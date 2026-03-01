@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawfect Pals - Cute Supplies for Happy Tails 🐾</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #FFF7FB;
+        }
+        
+        .gradient-hero {
+            background: linear-gradient(135deg, #F9A8D4 0%, #93C5FD 50%, #C4B5FD 100%);
+        }
+        
+        .pastel-card {
+            background: #FFFFFF;
+            box-shadow: 0 4px 20px rgba(249, 168, 212, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .pastel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(249, 168, 212, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: #F9A8D4;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #f08cc7;
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background-color: #93C5FD;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #60a5fa;
+            transform: scale(1.05);
+        }
+        
+        .floating-paw {
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.2;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.active {
+            max-height: 500px;
+            transition: max-height 0.3s ease-in;
+        }
+        
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+        
+        .menu-overlay.active {
+            display: block;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #F9A8D4;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .product-icon-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #A7F3D0;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-link {
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #F9A8D4;
+        }
+        
+        .search-bar {
+            background-color: #FFF7FB;
+            border: 2px solid #F9A8D4;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar:focus-within {
+            border-color: #93C5FD;
+            box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.1);
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Menu Overlay -->
+    <div id="menuOverlay" class="menu-overlay"></div>
+    
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🐶</span>
+                    <a href="#home" class="text-xl font-bold text-gray-800">Pawfect Pals</a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex gap-6 items-center">
+                    <a href="#home" class="text-gray-700 hover:text-pink-400 transition">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-pink-400 transition">Shop</a>
+                    <a href="#about" class="text-gray-700 hover:text-pink-400 transition">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-400 transition">Contact</a>
+                </nav>
+                
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden lg:flex items-center search-bar rounded-full px-4 py-2">
+                    <input type="text" placeholder="Search products..." class="bg-transparent outline-none text-sm flex-1">
+                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                
+                <!-- Right Side Items -->
+                <div class="flex items-center gap-4">
+                    <!-- Login Button (Desktop) -->
+                    <button class="hidden xl:block btn-secondary text-white px-4 py-2 rounded-full text-sm font-medium">
+                        Login
+                    </button>
+                    
+                    <!-- Cart Icon -->
+                    <div class="relative cursor-pointer">
+                        <svg class="w-6 h-6 text-gray-700 hover:text-pink-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <div id="cartBadge" class="cart-badge">0</div>
+                    </div>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button id="menuToggle" class="md:hidden flex flex-col gap-1.5 cursor-pointer">
+                        <span class="block w-6 h-0.5 bg-gray-700 transition"></span>
+                        <span class="block w-6 h-0.5 bg-gray-700 transition"></span>
+                        <span class="block w-6 h-0.5 bg-gray-700 transition"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <nav id="mobileMenu" class="mobile-menu md:hidden bg-white border-t border-gray-100">
+                <div class="px-4 py-3 space-y-2">
+                    <a href="#home" class="block py-2 text-gray-700 hover:text-pink-400 transition">Home</a>
+                    <a href="#products" class="block py-2 text-gray-700 hover:text-pink-400 transition">Shop</a>
+                    <a href="#about" class="block py-2 text-gray-700 hover:text-pink-400 transition">About</a>
+                    <a href="#contact" class="block py-2 text-gray-700 hover:text-pink-400 transition">Contact</a>
+                    <a href="#" class="block py-2 text-gray-700 hover:text-pink-400 transition">Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- HERO SECTION -->
+    <section id="home" class="gradient-hero py-12 md:py-20 overflow-hidden relative">
+        <!-- Decorative floating paws -->
+        <div class="floating-paw absolute top-10 left-5 text-6xl">🐾</div>
+        <div class="floating-paw absolute bottom-20 right-8 text-5xl" style="animation-delay: 1s;">🐾</div>
+        <div class="floating-paw absolute top-1/3 right-1/4 text-4xl" style="animation-delay: 0.5s;">🐾</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Hero Text -->
+                <div class="flex flex-col justify-center text-center lg:text-left order-2 lg:order-1">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 drop-shadow-lg">
+                        Everything Your Dog Loves
+                    </h1>
+                    <p class="text-lg md:text-xl text-white mb-8 drop-shadow-md">
+                        From toys to treats, we have everything to keep your furry friend happy.
+                    </p>
+                    <button class="btn-primary text-white font-bold py-3 px-8 rounded-full text-lg w-fit mx-auto lg:mx-0 shadow-lg">
+                        Shop Now
+                    </button>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1633722715463-d30628cbe6fa?w=400&h=400&fit=crop" alt="Happy Dog" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Decorative shape behind image -->
+                        <div class="absolute -z-10 -top-8 -right-8 w-96 h-96 bg-pink-200 rounded-full opacity-30 blur-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FEATURED PRODUCTS SECTION -->
+    <section id="products" class="py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    🐕 Featured Products
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    Handpicked supplies for your precious pup
+                </p>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Product Card 1 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1559494241-641b0ac8318c?w=300&h=300&fit=crop" alt="Premium Dog Food" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🦴</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Premium Dog Food</h3>
+                    <p class="text-gray-600 mb-4">Nutritious formula for healthy pets</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$24.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1599458293215-e86e44cf69c4?w=300&h=300&fit=crop" alt="Plush Puppy Toy" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🧸</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Plush Puppy Toy</h3>
+                    <p class="text-gray-600 mb-4">Soft and cuddly playtime companion</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$12.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1611003228941-98852ba62227?w=300&h=300&fit=crop" alt="Cozy Dog Bed" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🏠</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Cozy Dog Bed</h3>
+                    <p class="text-gray-600 mb-4">Perfect for a comfortable rest</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$49.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1544568100-847a948585b0?w=300&h=300&fit=crop" alt="Training Leash" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🎀</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Training Leash</h3>
+                    <p class="text-gray-600 mb-4">Durable and comfortable for walks</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$19.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 5 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=300&h=300&fit=crop" alt="Dog Treats" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🍖</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dog Treats</h3>
+                    <p class="text-gray-600 mb-4">Delicious rewards for good behavior</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$9.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 6 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1535241600696-25ae57a26eea?w=300&h=300&fit=crop" alt="Rubber Chew Toy" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🎾</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Rubber Chew Toy</h3>
+                    <p class="text-gray-600 mb-4">Fun and durable chewing experience</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$8.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 7 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4d4b3f0?w=300&h=300&fit=crop" alt="Dog Shampoo" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">🧴</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dog Shampoo</h3>
+                    <p class="text-gray-600 mb-4">Gentle formula for clean pups</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$14.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product Card 8 -->
+                <div class="pastel-card rounded-2xl overflow-hidden p-4">
+                    <div class="relative mb-4">
+                        <img src="https://images.unsplash.com/photo-1627536411094-7213da489b58?w=300&h=300&fit=crop" alt="Portable Water Bottle" class="w-full h-48 object-cover rounded-xl">
+                        <div class="product-icon-badge">💧</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Portable Water Bottle</h3>
+                    <p class="text-gray-600 mb-4">Keep your pup hydrated on the go</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-pink-400">$16.99</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-full text-sm font-medium add-to-cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-gradient-to-b from-white to-pink-50 border-t border-pink-100 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- About Section -->
+                <div id="about">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">About Pawfect Pals</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        We're dedicated to providing the best supplies for your furry friends. From toys to treats, quality is our priority.
+                    </p>
+                </div>
+                
+                <!-- Shop Links -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Shop Links</h3>
+                    <ul class="text-sm space-y-2">
+                        <li><a href="#products" class="footer-link text-gray-600 hover:text-pink-400">New Arrivals</a></li>
+                        <li><a href="#products" class="footer-link text-gray-600 hover:text-pink-400">Best Sellers</a></li>
+                        <li><a href="#products" class="footer-link text-gray-600 hover:text-pink-400">Toys</a></li>
+                        <li><a href="#products" class="footer-link text-gray-600 hover:text-pink-400">Food & Treats</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Contact Us</h3>
+                    <ul class="text-sm space-y-2 text-gray-600">
+                        <li>📧 hello@pawfectpals.com</li>
+                        <li>📞 1-800-PAW-PALS</li>
+                        <li>📍 123 Dog Park Lane</li>
+                        <li>Pet City, PC 12345</li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Follow Us</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-pink-300 flex items-center justify-center text-white hover:bg-pink-400 transition">
+                            📷
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-blue-300 flex items-center justify-center text-white hover:bg-blue-400 transition">
+                            f
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-cyan-300 flex items-center justify-center text-white hover:bg-cyan-400 transition">
+                            𝕏
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-pink-100 pt-8 text-center text-gray-600 text-sm">
+                <p>© 2026 Pawfect Pals. All rights reserved. 🐾</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
